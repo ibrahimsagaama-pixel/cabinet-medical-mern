@@ -1,0 +1,120 @@
+/* 1. Couleurs du thème clair */
+body {
+  --fond: #f3f6f7;
+  --carte: #ffffff;
+  --texte: #1c2b33;
+  --texte-leger: #55666f;
+  --bordure: #d8e0e3;
+  --principal: #0b6e6e;
+  --principal-clair: #e0efee;
+  --lien: #0b6e6e;
+  --erreur: #b3261e;
+
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.55;
+}
+
+/* Thème sombre : on change seulement les variables */
+body.dark {
+  --fond: #141c21;
+  --carte: #1f2a31;
+  --texte: #e8eef0;
+  --texte-leger: #a9b8bf;
+  --bordure: #36454e;
+  --principal-clair: #1f4344;
+  --lien: #72cccb;
+  --erreur: #ff9a92;
+}
+
+/* 2. Textes */
+a { color: var(--lien); }
+h1 { font-size: 1.7rem; margin: 0 0 16px; }
+h2 { font-size: 1.25rem; margin: 32px 0 12px; }
+
+/* 3. Mise en page */
+.layout { min-height: 100vh; display: flex; flex-direction: column; }
+.container { flex: 1; width: 100%; max-width: 1140px; margin: 0 auto; padding: 32px 20px; box-sizing: border-box; }
+.footer { text-align: center; padding: 16px; font-size: 0.85rem; color: var(--texte-leger); border-top: 1px solid var(--bordure); }
+
+/* 4. Barre de navigation */
+.navbar { background: var(--carte); border-bottom: 1px solid var(--bordure); }
+.navbar-contenu { max-width: 1140px; box-sizing: border-box; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.logo { font-size: 1.15rem; font-weight: bold; color: var(--lien); text-decoration: none; }
+.navbar nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.navbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.navbar nav a, .navbar-actions a:not(.btn), .admin-menu a { color: var(--texte); text-decoration: none; padding: 7px 12px; border-radius: 6px; }
+.navbar nav a:hover, .admin-menu a:hover { background: var(--fond); }
+.navbar nav a.active, .admin-menu a.active { background: var(--principal-clair); color: var(--lien); font-weight: bold; }
+
+/* 5. Accueil */
+.accueil { background: var(--principal); color: white; border-radius: 10px; padding: 44px 36px; }
+.accueil p { margin: 0 0 22px; }
+.accueil .btn { background: white; color: #0b6e6e; }
+
+/* 6. Espace admin : menu à gauche, page à droite */
+.admin { display: flex; align-items: flex-start; gap: 28px; }
+.admin-menu { width: 190px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; padding: 14px; }
+.admin-menu strong { padding: 4px 12px 8px; }
+.admin-page { flex: 1; min-width: 0; }
+
+/* 7. Cartes */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+.card { background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; padding: 18px; }
+.card h3 { margin: 10px 0 8px; }
+.card p { margin: 6px 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+.stat { display: flex; flex-direction: column; }
+.stat-valeur { font-size: 2rem; font-weight: bold; color: var(--lien); }
+.compte-rendu { background: var(--fond); padding: 10px; border-radius: 6px; }
+
+/* 8. Étiquettes et statuts */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.82rem; background: var(--principal-clair); color: var(--lien); }
+.badge.en-attente { background: #fdeccb; color: #6b4500; }
+.badge.confirmé { background: #d3efd9; color: #14532d; }
+.badge.terminé { background: #dde3ea; color: #33414e; }
+.badge.annulé { background: #f8d7d4; color: #7d1a14; }
+
+/* 9. Boutons */
+.btn { display: inline-block; background: var(--principal); color: white; border: 1px solid transparent; border-radius: 6px; padding: 8px 15px; font: inherit; font-size: 0.93rem; text-decoration: none; cursor: pointer; }
+.btn:hover { opacity: 0.88; }
+.btn-gris { background: #5a6b75; }
+.btn-danger { background: #b3261e; }
+.btn-clair { background: none; border-color: var(--bordure); color: var(--texte); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+td.actions { display: table-cell; }
+td.actions .btn { margin: 3px 6px 3px 0; }
+
+/* 10. Formulaires */
+.formulaire { background: var(--carte); border: 1px solid var(--bordure); border-radius: 10px; padding: 26px; max-width: 460px; margin: 0 auto 24px; display: flex; flex-direction: column; gap: 6px; }
+.admin-page .formulaire { max-width: none; }
+.formulaire h1, .formulaire h2 { margin: 0 0 10px; }
+.formulaire .btn { margin-top: 10px; }
+.formulaire label { margin-top: 6px; }
+.formulaire label.case { display: flex; align-items: center; gap: 8px; }
+.form-compte-rendu { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+input, select, textarea { padding: 9px; border: 1px solid var(--bordure); border-radius: 6px; font: inherit; background: var(--carte); color: var(--texte); }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.erreur { color: var(--erreur); }
+
+/* 11. Tableaux */
+table { display: block; overflow-x: auto; border-collapse: collapse; margin-top: 16px; }
+tr { background: var(--carte); }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--bordure); }
+th { width: 25%; }
+
+/* 12. Notification */
+.toast { position: fixed; bottom: 20px; right: 20px; padding: 12px 18px; border-radius: 6px; color: white; }
+.toast.succes { background: #1b7a3d; }
+.toast.echec { background: #b3261e; }
+
+/* 13. Téléphone : les menus passent au-dessus de la page */
+@media (max-width: 760px) {
+  .navbar nav { flex: none; width: 100%; }
+  .admin { flex-direction: column; }
+  .admin-menu { width: 100%; box-sizing: border-box; flex-direction: row; flex-wrap: wrap; }
+  .admin-menu strong { width: 100%; }
+  .admin-page { width: 100%; }
+}
