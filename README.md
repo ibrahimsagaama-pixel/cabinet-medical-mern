@@ -90,5 +90,5 @@ Comptes créés par le seed :
 
 ## Liens en ligne
 
-- Front-end (Vercel) : à compléter
-- API (Render) : à compléter
+- Front-end (Vercel) : https://cabinet-medical-mern-swart.vercel.app
+- API (Render) : https://cabinet-medical-api-3x5k.onrender.com
